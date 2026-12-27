@@ -1076,6 +1076,11 @@ def on_log(type_info):
         
         # Check if we got a valid reading
         if r and r.unit == "lb" and r.value > 0.0:
+            # Clear any stale manual entry dialog state on a valid scale reading
+            st.session_state.show_manual_entry_dialog = False
+            st.session_state.manual_entry_type_info = None
+            st.session_state.manual_dialog_processed = False
+
             # Scale reading successful
             src = st.session_state.source
             
@@ -1117,10 +1122,12 @@ for i, row in enumerate(rows):
 
 # Show temperature dialog if needed
 if st.session_state.get("show_temp_dialog", False):
+    st.session_state.show_temp_dialog = False
     temperature_dialog()
 
 # Show manual entry dialog if needed
 if st.session_state.get("show_manual_entry_dialog", False):
+    st.session_state.show_manual_entry_dialog = False
     manual_weight_entry_dialog()
 
 # Show cheat sheet dialog if requested
